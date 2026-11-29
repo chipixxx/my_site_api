@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Форматы обмена данными: JSON и XML - API в веб-разработке</title>
-  <link rel="stylesheet" href="https://unpkg.com/cutestrap@8.0.2/dist/css/cutestrap.min.css">
+  <link rel="stylesheet" href="css/vendor/cutestrap.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" type="image/jpeg" href="img/favicon.jpg">
 </head>
@@ -13,15 +13,15 @@
     <div class="wrapper -wide">
       <div class="site-header__inner">
         <a href="index.html" class="site-header__logo">🔗 API Guide</a>
-        <button class="site-header__burger" aria-label="Открыть меню" aria-expanded="false">
+        <button type="button" class="site-header__burger" aria-controls="main-nav" aria-label="Открыть меню" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
-        <nav class="site-nav" id="main-nav">
+        <nav class="site-nav" id="main-nav" aria-label="Основная навигация">
           <ul class="site-nav__list">
             <li><a href="index.html" class="site-nav__link">Главная</a></li>
             <li><a href="what-is-api.html" class="site-nav__link">Что такое API</a></li>
             <li><a href="rest-api.html" class="site-nav__link">REST API</a></li>
-            <li><a href="formats.html" class="site-nav__link site-nav__link--active">JSON и XML</a></li>
+            <li><a href="formats.html" class="site-nav__link site-nav__link--active" aria-current="page">JSON и XML</a></li>
             <li><a href="popular-api.html" class="site-nav__link">Популярные API</a></li>
             <li><a href="practice.html" class="site-nav__link">Практика</a></li>
             <li><a href="security.html" class="site-nav__link">Безопасность</a></li>
@@ -130,71 +130,74 @@
             Оба формата отлично справляются с задачей иерархического представления данных, однако обладают принципиально разными инженерными характеристиками, ресурсоемкостью и сферами применения:
           </p>
 
-          <table class="api-table">
-            <thead>
-              <tr>
-                <th>Критерий сравнения</th>
-                <th>JSON (JavaScript Object Notation)</th>
-                <th>XML (eXtensible Markup Language)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Читаемость</strong></td>
-                <td>
-                  Очень высокая. Лаконичный синтаксис на основе фигурных и квадратных скобок, интуитивно понятен разработчикам и удобен для восприятия человеком.
-                </td>
-                <td>
-                  Средняя. Большое количество открывающих и закрывающих тегов создает визуальный шум и затрудняет быстрое чтение человеком больших структур.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Размер данных</strong></td>
-                <td>
-                  Минимальный. Отсутствие избыточных закрывающих тегов обеспечивает компактный размер полезной нагрузки и экономию интернет-трафика.
-                </td>
-                <td>
-                  Значительный. Повторяющиеся имена тегов и служебные атрибуты увеличивают объем передаваемого файла в среднем на 30-50% по сравнению с JSON.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Поддержка типов</strong></td>
-                <td>
-                  Встроенная базовая типизация: строки, числа, логический тип (булево), массивы, объекты и null.
-                </td>
-                <td>
-                  Все значения по умолчанию являются текстом. Строгая типизация возможна только при подключении внешней схемы валидации XSD (XML Schema).
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Использование в API</strong></td>
-                <td>
-                  Абсолютный лидер в современных веб-технологиях: REST API, GraphQL, WebSockets, микросервисы, мобильные клиенты и базы данных NoSQL.
-                </td>
-                <td>
-                  Применяется преимущественно в протоколах SOAP/WSDL, корпоративных шинах данных (ESB), банковских шлюзах и госсервисах.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Схема валидации</strong></td>
-                <td>
-                  Поддерживается через стандарт <em>JSON Schema</em>, однако на практике валидация чаще выполняется на уровне моделей языка программирования (DTO).
-                </td>
-                <td>
-                  Чрезвычайно развитая и мощная система строгой формальной валидации на базе XSD (XML Schema Definition) и DTD на уровне парсера.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Поддержка комментариев</strong></td>
-                <td>
-                  Не поддерживается официальной спецификацией RFC 8259 во избежание неоднозначностей при парсинге данных.
-                </td>
-                <td>
-                  Полная нативная поддержка комментариев с помощью стандартного синтаксиса <code>&lt;!-- комментарий --&gt;</code>.
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="table-scroll" role="region" aria-labelledby="comparison-caption" tabindex="0">
+            <table class="api-table">
+              <caption id="comparison-caption">Сравнение форматов JSON и XML</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Критерий сравнения</th>
+                  <th scope="col">JSON (JavaScript Object Notation)</th>
+                  <th scope="col">XML (eXtensible Markup Language)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Читаемость</th>
+                  <td>
+                    Очень высокая. Лаконичный синтаксис на основе фигурных и квадратных скобок, интуитивно понятен разработчикам и удобен для восприятия человеком.
+                  </td>
+                  <td>
+                    Средняя. Большое количество открывающих и закрывающих тегов создает визуальный шум и затрудняет быстрое чтение человеком больших структур.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Размер данных</th>
+                  <td>
+                    Минимальный. Отсутствие избыточных закрывающих тегов обеспечивает компактный размер полезной нагрузки и экономию интернет-трафика.
+                  </td>
+                  <td>
+                    Значительный. Повторяющиеся имена тегов и служебные атрибуты увеличивают объем передаваемого файла в среднем на 30-50% по сравнению с JSON.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Поддержка типов</th>
+                  <td>
+                    Встроенная базовая типизация: строки, числа, логический тип (булево), массивы, объекты и null.
+                  </td>
+                  <td>
+                    Все значения по умолчанию являются текстом. Строгая типизация возможна только при подключении внешней схемы валидации XSD (XML Schema).
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Использование в API</th>
+                  <td>
+                    Абсолютный лидер в современных веб-технологиях: REST API, GraphQL, WebSockets, микросервисы, мобильные клиенты и базы данных NoSQL.
+                  </td>
+                  <td>
+                    Применяется преимущественно в протоколах SOAP/WSDL, корпоративных шинах данных (ESB), банковских шлюзах и госсервисах.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Схема валидации</th>
+                  <td>
+                    Поддерживается через стандарт <em>JSON Schema</em>, однако на практике валидация чаще выполняется на уровне моделей языка программирования (DTO).
+                  </td>
+                  <td>
+                    Чрезвычайно развитая и мощная система строгой формальной валидации на базе XSD (XML Schema Definition) и DTD на уровне парсера.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Поддержка комментариев</th>
+                  <td>
+                    Не поддерживается официальной спецификацией RFC 8259 во избежание неоднозначностей при парсинге данных.
+                  </td>
+                  <td>
+                    Полная нативная поддержка комментариев с помощью стандартного синтаксиса <code>&lt;!-- комментарий --&gt;</code>.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <section>
@@ -224,26 +227,27 @@
       </main>
 
       <aside class="page-layout__sidebar sidebar">
-<div class="sidebar__section">
-  <h3 class="sidebar__title">Оглавление</h3>
-  <ul class="sidebar__nav toc-list">
-    <li><a href="#section-1">Роль форматов сериализации в веб-разработке</a></li>
-<li><a href="#section-2">Формат JSON: простота, скорость и лаконичность</a></li>
-<li><a href="#section-3">Формат XML: расширяемость и строгая стандартизация</a></li>
-<li><a href="#section-4">Сравнительный анализ: JSON против XML</a></li>
-<li><a href="#section-5">Выводы: когда и какой формат использовать?</a></li>
-
-  </ul>
-</div>
-        
         <div class="sidebar__section">
-          <h3 class="sidebar__title">Подписывайся, чтоб узнавать больше!</h3>
-          <form class="sidebar__form" action="mailto:sevrukmv5@mail.ru" method="post" enctype="text/plain">
+          <h3 class="sidebar__title">Оглавление</h3>
+          <ul class="sidebar__nav toc-list">
+            <li><a href="#section-1">Роль форматов сериализации в веб-разработке</a></li>
+            <li><a href="#section-2">Формат JSON: простота, скорость и лаконичность</a></li>
+            <li><a href="#section-3">Формат XML: расширяемость и строгая стандартизация</a></li>
+            <li><a href="#section-4">Сравнительный анализ: JSON против XML</a></li>
+            <li><a href="#section-5">Выводы: когда и какой формат использовать?</a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar__section">
+          <h3 class="sidebar__title">Запросить обновления по почте</h3>
+          <p>Запрос можно отправить из своего почтового приложения.</p>
+          <form class="sidebar__form" data-email-draft="Запрос обновлений сайта API Guide">
             <label class="field">
-              <input type="email" placeholder="Email" required>
+              <input type="email" name="email" placeholder="Email" required>
               <span class="label">Ваш email</span>
             </label>
-            <button type="submit" class="button -block">Подписаться</button>
+            <button type="submit" class="button -block" disabled>Подготовить запрос</button>
+            <p class="email-draft" hidden>Черновик готов. <a class="email-draft__link">Открыть письмо</a></p>
           </form>
         </div>
         <div class="sidebar__section sidebar__banner">
@@ -276,6 +280,7 @@
               <li><a href="https://github.com/chipixxx/my_site_api" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
           </div>
+      </div>
       <p class="ta-center site-footer__copy">© 2026 Севрук Михаил Витальевич. Все права защищены.</p>
     </div>
   </footer>

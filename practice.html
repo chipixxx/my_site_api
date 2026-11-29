@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Практика: работа с API в JavaScript - API в веб-разработке</title>
-  <link rel="stylesheet" href="https://unpkg.com/cutestrap@8.0.2/dist/css/cutestrap.min.css">
+  <link rel="stylesheet" href="css/vendor/cutestrap.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" type="image/jpeg" href="img/favicon.jpg">
 </head>
@@ -13,17 +13,17 @@
     <div class="wrapper -wide">
       <div class="site-header__inner">
         <a href="index.html" class="site-header__logo">🔗 API Guide</a>
-        <button class="site-header__burger" aria-label="Открыть меню" aria-expanded="false">
+        <button type="button" class="site-header__burger" aria-controls="main-nav" aria-label="Открыть меню" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
-        <nav class="site-nav" id="main-nav">
+        <nav class="site-nav" id="main-nav" aria-label="Основная навигация">
           <ul class="site-nav__list">
             <li><a href="index.html" class="site-nav__link">Главная</a></li>
             <li><a href="what-is-api.html" class="site-nav__link">Что такое API</a></li>
             <li><a href="rest-api.html" class="site-nav__link">REST API</a></li>
             <li><a href="formats.html" class="site-nav__link">JSON и XML</a></li>
             <li><a href="popular-api.html" class="site-nav__link">Популярные API</a></li>
-            <li><a href="practice.html" class="site-nav__link site-nav__link--active">Практика</a></li>
+            <li><a href="practice.html" class="site-nav__link site-nav__link--active" aria-current="page">Практика</a></li>
             <li><a href="security.html" class="site-nav__link">Безопасность</a></li>
             <li><a href="contacts.html" class="site-nav__link">Контакты</a></li>
           </ul>
@@ -43,7 +43,7 @@
           <p>Исторически для отправки сетевых запросов из браузера использовался объект <code>XMLHttpRequest</code>. Однако его интерфейс требовал написания объемного шаблонного кода, привязки множества слушателей событий через функции обратного вызова (что часто приводило к печально известному явлению «Callback Hell») и не имел нативной поддержки промисов. В современном стандарте JavaScript на смену устаревшим подходам появился современный интерфейс - <strong>Fetch API</strong>.</p>
         </section>
 
-        
+
         <section>
           <h2 id="section-1">Основы и архитектура Fetch API</h2>
           <p><strong>Fetch API</strong> - это встроенный в среду выполнения современных браузеров интерфейс для отправки сетевых HTTP/HTTPS-запросов и получения удаленных ресурсов. В его основе лежит использование механизма <code>Promise</code> (промисов), что обеспечивает чистый, декларативный и легко масштабируемый код управления асинхронными сетевыми операциями.</p>
@@ -55,7 +55,7 @@
           <p>Тело ответа (Response Body) передается по сети в виде непрерывного байтового потока (ReadableStream). Чтобы преобразовать его в пригодный для использования формат данных, объект Response предоставляет специальные асинхронные методы: <code>response.json()</code> для парсинга JSON в JavaScript-объект, <code>response.text()</code> для получения сырого текста/HTML, а также <code>response.blob()</code> для бинарных данных (картинок, файлов).</p>
         </section>
 
-        
+
         <section>
           <h2 id="section-2">Примеры выполнения GET и POST запросов</h2>
           <p>Рассмотрим эталонные практические примеры выполнения сетевых запросов с использованием традиционных цепочек промисов (<code>.then()</code> и <code>.catch()</code>) на базе тестового REST-сервиса JSONPlaceholder.</p>
@@ -127,7 +127,7 @@ createNewPost({
 });</code></pre>
         </section>
 
-        
+
         <section>
           <h2 id="section-3">Современный синтаксис async/await</h2>
           <p>Начиная со стандарта ECMAScript 2017 (ES8), в JavaScript появилась новая конструкция для работы с асинхронным кодом - ключевые слова <code>async</code> и <code>await</code>. Они не меняют внутренней природы промисов, однако позволяют писать асинхронный сетевой код в линейном, синхронном стиле, кардинально улучшая читаемость, упрощая отладку и избавляя от ветвления вложенных функций обратного вызова.</p>
@@ -150,7 +150,7 @@ async function fetchUserProfileAndWeather(username, city) {
     const userData = await userResponse.json();
 
     // Выполняем второй зависимый запрос к погодному API
-    const weatherResponse = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=DEMO_KEY`);
+    const weatherResponse = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&amp;units=metric&amp;appid=DEMO_KEY`);
     if (!weatherResponse.ok) {
       throw new Error(`Не удалось получить сводку погоды для ${city}`);
     }
@@ -171,18 +171,19 @@ async function fetchUserProfileAndWeather(username, city) {
 }</code></pre>
         </section>
 
-        
+
         <section>
           <h2 id="section-4">Обучающий видеоурок: работа с API и Fetch в JavaScript</h2>
           <p>Для закрепления теоретического материала и визуального знакомства с процессом отладки сетевых запросов в панели инструментов разработчика (Chrome DevTools / Firefox Developer Tools) рекомендуем просмотреть подробный видеоурок по работе с API:</p>
 
           <div class="video-container">
-            <iframe 
-              src="https://rutube.ru/play/embed/6e904a4975bc0950c8ee03e0f5c21617/" 
-              title="Обучающее видео по работе с Fetch API (RuTube)" 
-              width="560" 
-              height="315" 
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            <iframe
+              src="https://rutube.ru/play/embed/6e904a4975bc0950c8ee03e0f5c21617/"
+              title="Обучающее видео по работе с Fetch API (RuTube)"
+              loading="lazy"
+              width="560"
+              height="315"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen>
             </iframe>
           </div>
@@ -190,7 +191,7 @@ async function fetchUserProfileAndWeather(username, city) {
           <p>В представленном видеоуроке наглядно разбираются ключевые концепции: отправка сетевых запросов через <code>fetch()</code>, вкладка <em>Network</em> в консоли разработчика, анализ HTTP-заголовков ответа, десериализация структуры JSON, а также правильная обработка сетевых ошибок при взаимодействии с открытыми веб-сервисами.</p>
         </section>
 
-        
+
         <section>
           <h2 id="section-5">Пошаговый алгоритм интеграции API в веб-проект</h2>
           <p>При подключении любого внешнего сервиса рекомендуется следовать строгой инженерной методологии. Ниже приведен пошаговый чеклист успешной интеграции стороннего API в веб-приложение:</p>
@@ -211,26 +212,27 @@ async function fetchUserProfileAndWeather(username, city) {
       </main>
 
       <aside class="page-layout__sidebar sidebar">
-<div class="sidebar__section">
-  <h3 class="sidebar__title">Оглавление</h3>
-  <ul class="sidebar__nav toc-list">
-    <li><a href="#section-1">Основы и архитектура Fetch API</a></li>
-<li><a href="#section-2">Примеры выполнения GET и POST запросов</a></li>
-<li><a href="#section-3">Современный синтаксис async/await</a></li>
-<li><a href="#section-4">Обучающий видеоурок: работа с API и Fetch в JavaScript</a></li>
-<li><a href="#section-5">Пошаговый алгоритм интеграции API в веб-проект</a></li>
-
-  </ul>
-</div>
-        
         <div class="sidebar__section">
-          <h3 class="sidebar__title">Подписывайся, чтоб узнавать больше!</h3>
-          <form class="sidebar__form" action="mailto:sevrukmv5@mail.ru" method="post" enctype="text/plain">
+          <h3 class="sidebar__title">Оглавление</h3>
+          <ul class="sidebar__nav toc-list">
+            <li><a href="#section-1">Основы и архитектура Fetch API</a></li>
+            <li><a href="#section-2">Примеры выполнения GET и POST запросов</a></li>
+            <li><a href="#section-3">Современный синтаксис async/await</a></li>
+            <li><a href="#section-4">Обучающий видеоурок: работа с API и Fetch в JavaScript</a></li>
+            <li><a href="#section-5">Пошаговый алгоритм интеграции API в веб-проект</a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar__section">
+          <h3 class="sidebar__title">Запросить обновления по почте</h3>
+          <p>Запрос можно отправить из своего почтового приложения.</p>
+          <form class="sidebar__form" data-email-draft="Запрос обновлений сайта API Guide">
             <label class="field">
-              <input type="email" placeholder="Email" required>
+              <input type="email" name="email" placeholder="Email" required>
               <span class="label">Ваш email</span>
             </label>
-            <button type="submit" class="button -block">Подписаться</button>
+            <button type="submit" class="button -block" disabled>Подготовить запрос</button>
+            <p class="email-draft" hidden>Черновик готов. <a class="email-draft__link">Открыть письмо</a></p>
           </form>
         </div>
         <div class="sidebar__section sidebar__banner">
@@ -263,6 +265,7 @@ async function fetchUserProfileAndWeather(username, city) {
               <li><a href="https://github.com/chipixxx/my_site_api" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
           </div>
+      </div>
       <p class="ta-center site-footer__copy">© 2026 Севрук Михаил Витальевич. Все права защищены.</p>
     </div>
   </footer>

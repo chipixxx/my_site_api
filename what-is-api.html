@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Что такое API - API в веб-разработке</title>
-  <link rel="stylesheet" href="https://unpkg.com/cutestrap@8.0.2/dist/css/cutestrap.min.css">
+  <link rel="stylesheet" href="css/vendor/cutestrap.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" type="image/jpeg" href="img/favicon.jpg">
 </head>
@@ -13,13 +13,13 @@
     <div class="wrapper -wide">
       <div class="site-header__inner">
         <a href="index.html" class="site-header__logo">🔗 API Guide</a>
-        <button class="site-header__burger" aria-label="Открыть меню" aria-expanded="false">
+        <button type="button" class="site-header__burger" aria-controls="main-nav" aria-label="Открыть меню" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
-        <nav class="site-nav" id="main-nav">
+        <nav class="site-nav" id="main-nav" aria-label="Основная навигация">
           <ul class="site-nav__list">
             <li><a href="index.html" class="site-nav__link">Главная</a></li>
-            <li><a href="what-is-api.html" class="site-nav__link site-nav__link--active">Что такое API</a></li>
+            <li><a href="what-is-api.html" class="site-nav__link site-nav__link--active" aria-current="page">Что такое API</a></li>
             <li><a href="rest-api.html" class="site-nav__link">REST API</a></li>
             <li><a href="formats.html" class="site-nav__link">JSON и XML</a></li>
             <li><a href="popular-api.html" class="site-nav__link">Популярные API</a></li>
@@ -50,38 +50,31 @@
           <h2 id="section-2">Схема взаимодействия Client - API - Server</h2>
           <p>Сетевой обмен через API основан на базовом паттерне «запрос-ответ» (Request-Response). Ниже представлена наглядная диаграмма взаимодействия компонентов в типичном веб-приложении:</p>
 
-          <div class="schema-container" style="position: relative; width: 100%; max-width: 800px; margin: 2rem auto; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid var(--color-border); background: #e6f0f9;">
-  
-  <img src="img/api_schema_v2.png" alt="Схема взаимодействия Client -&gt; API -&gt; Server" style="width: 100%; aspect-ratio: 21/9; object-fit: cover; object-position: center; display: block;">
-  
-  
-  <div style="position: absolute; top: 12%; left: 35%; transform: translateX(-50%); font-weight: 700; font-size: 0.95rem; color: var(--color-primary-dark); background: rgba(255,255,255,0.9); padding: 4px 12px; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">1. Запрос</div>
-  
-  <div style="position: absolute; bottom: 12%; left: 35%; transform: translateX(-50%); font-weight: 700; font-size: 0.95rem; color: var(--color-primary-dark); background: rgba(255,255,255,0.9); padding: 4px 12px; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">4. Ответ</div>
-  
-  <div style="position: absolute; top: 12%; right: 30%; transform: translateX(50%); font-weight: 700; font-size: 0.95rem; color: var(--color-primary-dark); background: rgba(255,255,255,0.9); padding: 4px 12px; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">2. Маршрутизация</div>
-  
-  <div style="position: absolute; bottom: 12%; right: 30%; transform: translateX(50%); font-weight: 700; font-size: 0.95rem; color: var(--color-primary-dark); background: rgba(255,255,255,0.9); padding: 4px 12px; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">3. Логика</div>
-</div>
-<h3 style="text-align: center; margin-top: 2.5rem; margin-bottom: 1.5rem;">Этапы взаимодействия</h3>
-<div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 0;">
-  <div class="card" style="padding: 1.5rem; text-align: left;">
-    <h4 class="card__title" style="margin-bottom: 0.5rem; font-size: 1.1rem; color: var(--color-text);">1. Запрос (Request)</h4>
-    <p class="card__text" style="text-indent: 0; margin-bottom: 0;">Клиентское приложение формирует HTTP-запрос (GET, POST, PUT, DELETE) и отправляет его к API, передавая необходимые данные.</p>
-  </div>
-  <div class="card" style="padding: 1.5rem; text-align: left;">
-    <h4 class="card__title" style="margin-bottom: 0.5rem; font-size: 1.1rem; color: var(--color-text);">2. Маршрутизация</h4>
-    <p class="card__text" style="text-indent: 0; margin-bottom: 0;">Сервер принимает запрос, проверяет права доступа и маршрутизирует его к соответствующему обработчику REST API.</p>
-  </div>
-  <div class="card" style="padding: 1.5rem; text-align: left;">
-    <h4 class="card__title" style="margin-bottom: 0.5rem; font-size: 1.1rem; color: var(--color-text);">3. Выполнение логики</h4>
-    <p class="card__text" style="text-indent: 0; margin-bottom: 0;">API обращается к базе данных (Database) или другим микросервисам для извлечения, сохранения или модификации информации.</p>
-  </div>
-  <div class="card" style="padding: 1.5rem; text-align: left;">
-    <h4 class="card__title" style="margin-bottom: 0.5rem; font-size: 1.1rem; color: var(--color-text);">4. Ответ (Response)</h4>
-    <p class="card__text" style="text-indent: 0; margin-bottom: 0;">API формирует ответ в формате JSON или XML и возвращает его клиенту вместе с HTTP статус-кодом (например, 200 OK).</p>
-  </div>
-</div>
+          <figure class="api-diagram">
+            <a href="img/api_schema_v2.png">
+              <img src="img/api_schema_v2.png" srcset="img/api_schema_v2-480.png 480w, img/api_schema_v2.png 938w" sizes="(max-width: 767px) calc(100vw - 5.5rem - 2px), (max-width: 991px) calc(100vw - 13.5rem - 242px), (max-width: 1280px) calc(100vw - 14.5rem - 302px), 746px" width="938" height="708" alt="Клиент обменивается запросами и ответами с REST API, которое обращается к базе данных">
+            </a>
+            <figcaption>Клиент отправляет запрос к REST API. API обращается к базе данных и возвращает ответ. Нажмите на схему, чтобы открыть оригинал.</figcaption>
+          </figure>
+          <h3 style="text-align: center; margin-top: 2.5rem; margin-bottom: 1.5rem;">Этапы взаимодействия</h3>
+          <div class="cards process-cards">
+            <div class="card" style="padding: 1.5rem; text-align: left;">
+              <h4 class="card__title" style="margin-bottom: 0.5rem; font-size: 1.1rem; color: var(--color-text);">1. Запрос (Request)</h4>
+              <p class="card__text" style="text-indent: 0; margin-bottom: 0;">Клиентское приложение формирует HTTP-запрос (GET, POST, PUT, DELETE) и отправляет его к API, передавая необходимые данные.</p>
+            </div>
+            <div class="card" style="padding: 1.5rem; text-align: left;">
+              <h4 class="card__title" style="margin-bottom: 0.5rem; font-size: 1.1rem; color: var(--color-text);">2. Маршрутизация</h4>
+              <p class="card__text" style="text-indent: 0; margin-bottom: 0;">Сервер принимает запрос, проверяет права доступа и маршрутизирует его к соответствующему обработчику REST API.</p>
+            </div>
+            <div class="card" style="padding: 1.5rem; text-align: left;">
+              <h4 class="card__title" style="margin-bottom: 0.5rem; font-size: 1.1rem; color: var(--color-text);">3. Выполнение логики</h4>
+              <p class="card__text" style="text-indent: 0; margin-bottom: 0;">API обращается к базе данных (Database) или другим микросервисам для извлечения, сохранения или модификации информации.</p>
+            </div>
+            <div class="card" style="padding: 1.5rem; text-align: left;">
+              <h4 class="card__title" style="margin-bottom: 0.5rem; font-size: 1.1rem; color: var(--color-text);">4. Ответ (Response)</h4>
+              <p class="card__text" style="text-indent: 0; margin-bottom: 0;">API формирует ответ в формате JSON или XML и возвращает его клиенту вместе с HTTP статус-кодом (например, 200 OK).</p>
+            </div>
+          </div>
         </section>
 
         <section>
@@ -132,26 +125,27 @@
         </section>
       </main>
       <aside class="page-layout__sidebar sidebar">
-<div class="sidebar__section">
-  <h3 class="sidebar__title">Оглавление</h3>
-  <ul class="sidebar__nav toc-list">
-    <li><a href="#section-1">Понятие и сущность Application Programming Interface</a></li>
-<li><a href="#section-2">Схема взаимодействия Client - API - Server</a></li>
-<li><a href="#section-3">История возникновения и эволюция API</a></li>
-<li><a href="#section-4">Классификация API по уровню доступности</a></li>
-<li><a href="#section-5">Ключевые преимущества использования API в веб-разработке</a></li>
-
-  </ul>
-</div>
-        
         <div class="sidebar__section">
-          <h3 class="sidebar__title">Подписывайся, чтоб узнавать больше!</h3>
-          <form class="sidebar__form" action="mailto:sevrukmv5@mail.ru" method="post" enctype="text/plain">
+          <h3 class="sidebar__title">Оглавление</h3>
+          <ul class="sidebar__nav toc-list">
+            <li><a href="#section-1">Понятие и сущность Application Programming Interface</a></li>
+            <li><a href="#section-2">Схема взаимодействия Client - API - Server</a></li>
+            <li><a href="#section-3">История возникновения и эволюция API</a></li>
+            <li><a href="#section-4">Классификация API по уровню доступности</a></li>
+            <li><a href="#section-5">Ключевые преимущества использования API в веб-разработке</a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar__section">
+          <h3 class="sidebar__title">Запросить обновления по почте</h3>
+          <p>Запрос можно отправить из своего почтового приложения.</p>
+          <form class="sidebar__form" data-email-draft="Запрос обновлений сайта API Guide">
             <label class="field">
-              <input type="email" placeholder="Email" required>
+              <input type="email" name="email" placeholder="Email" required>
               <span class="label">Ваш email</span>
             </label>
-            <button type="submit" class="button -block">Подписаться</button>
+            <button type="submit" class="button -block" disabled>Подготовить запрос</button>
+            <p class="email-draft" hidden>Черновик готов. <a class="email-draft__link">Открыть письмо</a></p>
           </form>
         </div>
         <div class="sidebar__section sidebar__banner">
@@ -184,6 +178,7 @@
               <li><a href="https://github.com/chipixxx/my_site_api" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
           </div>
+      </div>
       <p class="ta-center site-footer__copy">© 2026 Севрук Михаил Витальевич. Все права защищены.</p>
     </div>
   </footer>

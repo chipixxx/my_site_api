@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Контакты и обратная связь - API в веб-разработке</title>
-  <link rel="stylesheet" href="https://unpkg.com/cutestrap@8.0.2/dist/css/cutestrap.min.css">
+  <link rel="stylesheet" href="css/vendor/cutestrap.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" type="image/jpeg" href="img/favicon.jpg">
 </head>
@@ -13,10 +13,10 @@
     <div class="wrapper -wide">
       <div class="site-header__inner">
         <a href="index.html" class="site-header__logo">🔗 API Guide</a>
-        <button class="site-header__burger" aria-label="Открыть меню" aria-expanded="false">
+        <button type="button" class="site-header__burger" aria-controls="main-nav" aria-label="Открыть меню" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
-        <nav class="site-nav" id="main-nav">
+        <nav class="site-nav" id="main-nav" aria-label="Основная навигация">
           <ul class="site-nav__list">
             <li><a href="index.html" class="site-nav__link">Главная</a></li>
             <li><a href="what-is-api.html" class="site-nav__link">Что такое API</a></li>
@@ -25,7 +25,7 @@
             <li><a href="popular-api.html" class="site-nav__link">Популярные API</a></li>
             <li><a href="practice.html" class="site-nav__link">Практика</a></li>
             <li><a href="security.html" class="site-nav__link">Безопасность</a></li>
-            <li><a href="contacts.html" class="site-nav__link site-nav__link--active">Контакты</a></li>
+            <li><a href="contacts.html" class="site-nav__link site-nav__link--active" aria-current="page">Контакты</a></li>
           </ul>
         </nav>
       </div>
@@ -43,13 +43,13 @@
 
         <p>Мы также активно принимаем отзывы о содержании портала, конструктивные предложения по дополнению практических заданий и сообщения о возможных опечатках в примерах кода или устаревших ссылках на сторонние сервисы. Постоянное улучшение качества учебных материалов помогает создавать актуальное и полезное руководство для начинающих фронтенд- и бэкенд-инженеров.</p>
 
-        <p>Для отправки обращения заполните обязательные поля формы. Укажите подходящий канал для обратной связи - электронную почту или мессенджер Telegram, чтобы мы могли оперативно направить развёрнутый ответ. Все входящие сообщения рассматриваются в индивидуальном порядке в течение 1-2 рабочих дней.</p>
+        <p>Для отправки обращения заполните обязательные поля формы. После проверки полей форма подготовит черновик. Откройте его в своём почтовом приложении и отправьте письмо оттуда. Для связи через Telegram воспользуйтесь ссылкой в подвале.</p>
 
         <p>Данный ресурс создан в рамках университетского курса по веб-технологиям и демонстрирует принципы модульной компонентной вёрстки по методологии БЭМ, адаптивного проектирования методом Desktop-First и интеграции внешних RESTful API сервисов.</p>
 
         <section style="margin-top: 2rem;">
           <h2 id="section-1">Форма обратной связи</h2>
-          <form class="contact-form" action="mailto:sevrukmv5@mail.ru" method="post" enctype="text/plain">
+          <form class="contact-form" data-email-draft>
             <div class="contact-form__group">
               <label class="field">
                 <input type="text" name="name" placeholder="Введите ваше имя" required>
@@ -84,62 +84,51 @@
               </label>
             </div>
 
-            <fieldset class="contact-form__group" style="border: 1px solid var(--color-border); border-radius: 6px; padding: 1rem; margin-top: 1rem; margin-bottom: 1rem;">
-              <legend style="padding: 0 0.5rem; font-weight: 600; color: var(--color-primary);">Предпочтительный способ связи</legend>
-              <label style="display: inline-flex; align-items: center; gap: 0.5rem; margin-right: 1.5rem; cursor: pointer;">
-                <input type="radio" name="preferred_contact" value="Email" checked>
-                <span>Email</span>
-              </label>
-              <label style="display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer;">
-                <input type="radio" name="preferred_contact" value="Telegram">
-                <span>Telegram</span>
-              </label>
-            </fieldset>
-
             <div class="contact-form__group" style="margin-bottom: 1.5rem;">
-              <label style="display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+              <label class="contact-form__agreement">
                 <input type="checkbox" name="agreement" required>
                 <span>Я согласен(на) на обработку персональных данных</span>
               </label>
             </div>
 
-            <button type="submit" class="button">Отправить сообщение</button>
+            <button type="submit" class="button" disabled>Подготовить письмо</button>
+            <p class="email-draft" hidden>Черновик готов. <a class="email-draft__link">Открыть письмо</a></p>
           </form>
         </section>
 
         <section class="contact-info" style="margin-top: 2.5rem; padding: 1.5rem; background: var(--color-sidebar-bg); border: 1px solid var(--color-border); border-radius: 8px;">
-          <h2 id="section-2" style="margin-top: 0; color: var(--color-primary);">Контактная информация автора</h2>
+          <h2 id="section-2" style="margin-top: 0;">Контактная информация автора</h2>
           <p><strong>Студент:</strong> Севрук Михаил Витальевич</p>
           <p><strong>Группа:</strong> 835</p>
           <p><strong>Тема проекта:</strong> Использование API сервисов при разработке сайтов</p>
-          <p><strong>Email для корреспонденции:</strong> <a href="mailto:mikhail.sevruk@example.com">mikhail.sevruk@example.com</a></p>
+          <p><strong>Email для корреспонденции:</strong> <a href="mailto:sevrukmv5@mail.ru">sevrukmv5@mail.ru</a></p>
           <p><strong>Время для консультаций:</strong> Понедельник - Пятница, 10:00 - 18:00 (МСК)</p>
         </section>
 
         <div class="page-navigation" style="margin-top: 2rem;">
-          <a href="index.html" style="text-decoration: none; display: inline-block;">
-            <button type="button" class="button -secondary" onclick="window.location.href='index.html'">Вернуться на главную</button>
-          </a>
+          <a href="index.html" class="button -secondary">Вернуться на главную</a>
         </div>
       </main>
 
       <aside class="page-layout__sidebar sidebar">
-<div class="sidebar__section">
-  <h3 class="sidebar__title">Оглавление</h3>
-  <ul class="sidebar__nav toc-list">
-    <li><a href="#section-1">Форма обратной связи</a></li>
-
-  </ul>
-</div>
-        
         <div class="sidebar__section">
-          <h3 class="sidebar__title">Подписывайся, чтоб узнавать больше!</h3>
-          <form class="sidebar__form" action="mailto:sevrukmv5@mail.ru" method="post" enctype="text/plain">
+          <h3 class="sidebar__title">Оглавление</h3>
+          <ul class="sidebar__nav toc-list">
+            <li><a href="#section-1">Форма обратной связи</a></li>
+            <li><a href="#section-2">Контактная информация автора</a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar__section">
+          <h3 class="sidebar__title">Запросить обновления по почте</h3>
+          <p>Запрос можно отправить из своего почтового приложения.</p>
+          <form class="sidebar__form" data-email-draft="Запрос обновлений сайта API Guide">
             <label class="field">
-              <input type="email" placeholder="Email" required>
+              <input type="email" name="email" placeholder="Email" required>
               <span class="label">Ваш email</span>
             </label>
-            <button type="submit" class="button -block">Подписаться</button>
+            <button type="submit" class="button -block" disabled>Подготовить запрос</button>
+            <p class="email-draft" hidden>Черновик готов. <a class="email-draft__link">Открыть письмо</a></p>
           </form>
         </div>
         <div class="sidebar__section sidebar__banner">
@@ -172,6 +161,7 @@
               <li><a href="https://github.com/chipixxx/my_site_api" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
           </div>
+      </div>
       <p class="ta-center site-footer__copy">© 2026 Севрук Михаил Витальевич. Все права защищены.</p>
     </div>
   </footer>
